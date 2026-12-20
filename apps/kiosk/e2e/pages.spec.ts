@@ -151,6 +151,16 @@ test.describe("Responsive public mirror", () => {
         const action = page.locator(
           path ? ".gallery .primary" : ".heroActions .solid",
         );
+        const heading = page.locator(path ? ".title h2" : ".pitch h1");
+        const sizePx = await heading.evaluate((el) =>
+          parseFloat(getComputedStyle(el).fontSize),
+        );
+        const mobile = width < 500;
+        const limit = path ? (mobile ? 26 : 42) : mobile ? 40 : 94;
+        expect(sizePx).toBeGreaterThanOrEqual(path ? 22 : 30);
+        expect(sizePx).toBeLessThanOrEqual(limit);
+        await expect(page.locator("body")).toHaveCSS("font-size", "14px");
+        expect((await action.boundingBox())!.height).toBeGreaterThanOrEqual(44);
         if (width < 500 || height === 390)
           await expect(action).toBeInViewport({ ratio: 1 });
         if (path) {

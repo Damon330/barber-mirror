@@ -32,7 +32,7 @@
 }
 .homePage p {
   color: #d4cbc2;
-  font-size: 17px;
+  font-size: var(--type-body);
   line-height: 1.55;
 }
 .heroSurface {
@@ -117,7 +117,7 @@
 .homeBrand {
   gap: 12px;
   letter-spacing: -0.045em;
-  font: 600 33px/1 var(--serif);
+  font: 600 1.625rem/1 var(--serif);
 }
 .homeBrand svg {
   color: var(--amber);
@@ -125,7 +125,7 @@
 }
 .homeNav nav {
   gap: clamp(20px, 3.5vw, 56px);
-  font-size: 16px;
+  font-size: var(--type-body);
 }
 .homeNav nav a,
 .homeFooter a {
@@ -163,7 +163,7 @@
   background: currentColor;
 }
 .pitch h1 {
-  font: 600 clamp(78px, 8.9vw, 131px)/0.87 var(--serif);
+  font: 600 clamp(3.625rem, 6.4vw, 5.875rem)/0.87 var(--serif);
   letter-spacing: -0.055em;
   margin: 26px 0;
 }
@@ -172,7 +172,7 @@
   display: block;
 }
 .pitch p {
-  font-size: clamp(18px, 1.5vw, 22px);
+  font-size: clamp(0.9375rem, 1.2vw, 1.0625rem);
   max-width: 24em;
   text-wrap: pretty;
 }
@@ -279,7 +279,7 @@
   background: #171210b8;
   border: 1px solid #fff2;
   padding: 5px 12px;
-  font-size: 13px;
+  font-size: var(--type-caption);
   font-weight: 550;
   border-radius: 24px;
   color: white;
@@ -338,7 +338,7 @@
   gap: 1px;
 }
 .deviceChooser strong {
-  font-size: 20px;
+  font-size: 1.0625rem;
   letter-spacing: -0.03em;
   font-weight: 600;
 }
@@ -354,13 +354,13 @@
   border-bottom: 1px solid var(--line);
 }
 .homePage h2 {
-  font: 600 clamp(46px, 5.3vw, 78px)/1 var(--serif);
+  font: 600 clamp(2.125rem, 3.8vw, 3.375rem)/1 var(--serif);
   letter-spacing: -0.045em;
   margin: 0 0 14px;
 }
 .homePage h3 {
   font:
-    600 22px/1.25 "DM Sans Variable",
+    600 1.125rem/1.25 "DM Sans Variable",
     sans-serif;
   letter-spacing: -0.035em;
   margin-bottom: 8px;
@@ -381,7 +381,7 @@
   flex-direction: column;
   justify-content: start;
   gap: 8px;
-  font-size: 14px;
+  font-size: var(--type-label);
   line-height: 1.15;
   padding: 4px 0;
   scroll-snap-align: center;
@@ -418,7 +418,7 @@
 }
 .anglesGrid .originalTag,
 .anglesGrid .newTag {
-  font-size: 12px;
+  font-size: var(--type-caption);
   padding: 3px 8px;
   top: 9px;
 }
@@ -438,7 +438,7 @@
 .collection small {
   display: block;
   color: #baafa3;
-  font-size: 14px;
+  font-size: var(--type-label);
 }
 .steps {
   display: grid;
@@ -449,7 +449,7 @@
 .steps span {
   display: block;
   color: var(--amber);
-  font: italic 600 40px/1 var(--serif);
+  font: italic 600 1.875rem/1 var(--serif);
   margin-bottom: 16px;
 }
 .faqArea {
@@ -463,7 +463,7 @@
   gap: 16px;
   min-height: 68px;
   padding: 12px 0;
-  font-size: 18px;
+  font-size: var(--type-action);
 }
 .faqArea summary::-webkit-details-marker {
   display: none;
@@ -524,7 +524,7 @@
     gap: 18px;
   }
   .homeBrand {
-    font-size: 28px;
+    font-size: 1.375rem;
   }
   .anglesGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -533,11 +533,11 @@
     gap: 8px;
   }
   .homeButton {
-    font-size: 15px;
+    font-size: var(--type-label);
     gap: 8px;
   }
   .pitch h1 {
-    font-size: 8.9vw;
+    font-size: 6.4vw;
   }
 }
 @media (max-width: 760px) {
@@ -584,19 +584,16 @@
     display: none;
   }
   .pitch h1 {
-    font-size: min(12.4vw, 70px);
+    font-size: clamp(1.875rem, 9vw, 3rem);
     margin: 0 0 10px;
     line-height: 1;
   }
   .pitch em {
     display: inline;
   }
-  .homePage p {
-    font-size: 16px;
-  }
   .pitch p {
     max-width: 26em;
-    font-size: clamp(14px, 3.94vw, 18px);
+    font-size: clamp(0.8125rem, 3.4vw, 0.9375rem);
     line-height: 1.45;
     text-wrap: balance;
     margin: auto;
@@ -615,7 +612,7 @@
     gap: 6px;
   }
   .deviceChooser strong {
-    font-size: 18px;
+    font-size: var(--type-action);
   }
   .deviceChooser button,
   .menuButton {
@@ -640,11 +637,11 @@
     background-size: auto 100%;
   }
   .homePage h2 {
-    font-size: 43px;
+    font-size: 2rem;
     margin-bottom: 10px;
   }
   .homePage h3 {
-    font-size: 20px;
+    font-size: 1.0625rem;
   }
   .styleChoices {
     gap: 6px;
@@ -654,7 +651,7 @@
   }
   .styleChoices button {
     flex-basis: 82px;
-    font-size: 13px;
+    font-size: var(--type-caption);
     gap: 10px;
   }
   .styleChoices img {
@@ -672,7 +669,7 @@
   .viewSwitch button {
     flex: 1;
     min-height: 44px;
-    font-size: 14px;
+    font-size: var(--type-label);
     text-transform: capitalize;
   }
   .viewSwitch {
@@ -724,23 +721,23 @@
   }
   .steps span {
     grid-row: span 2;
-    font-size: 29px;
+    font-size: 1.4375rem;
   }
   .faqArea {
     gap: 6px;
   }
   .faqArea summary {
     min-height: 60px;
-    font-size: 16px;
+    font-size: var(--type-body);
   }
   .privacyRow {
     gap: 10px;
   }
   .homeFooter {
-    font-size: 14px;
+    font-size: var(--type-label);
   }
   .homeFooter .homeBrand {
-    font-size: 23px;
+    font-size: 1.1875rem;
   }
 }
 @media (max-width: 370px), (max-height: 700px) and (max-width: 760px) {
@@ -752,7 +749,7 @@
     gap: 12px;
   }
   .homeBrand {
-    font-size: 24px;
+    font-size: 1.25rem;
   }
   .deviceFace .wipe {
     aspect-ratio: 1;
@@ -764,19 +761,19 @@
     padding: 7px 9px;
   }
   .deviceChooser strong {
-    font-size: 16px;
+    font-size: var(--type-body);
   }
   .homeButton {
-    font-size: 14px;
+    font-size: var(--type-label);
     gap: 4px;
     min-height: 48px;
   }
   .pitch p {
-    font-size: 14px;
+    font-size: var(--type-label);
   }
   .pitch h1 {
     margin-bottom: 6px;
-    font-size: min(12.4vw, 48px);
+    font-size: clamp(1.875rem, 9vw, 2.25rem);
   }
 }
 
@@ -814,10 +811,10 @@
     padding: 6px 10px;
   }
   .deviceChooser strong {
-    font-size: 15px;
+    font-size: var(--type-label);
   }
   .pitch h1 {
-    font-size: 6.3vw;
+    font-size: 4.8vw;
     margin: 0 0 10px;
     line-height: 1;
   }
@@ -831,10 +828,10 @@
   .heroActions a {
     min-height: 46px;
     padding-inline: 10px;
-    font-size: 14px;
+    font-size: var(--type-label);
   }
   .pitch p {
-    font-size: 14px;
+    font-size: var(--type-label);
   }
   .heroLabel {
     display: none;

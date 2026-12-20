@@ -31,6 +31,9 @@ test("responsive welcome and private demo", async ({ page: p }) => {
     [1280, 800],
   ]) {
     await p.setViewportSize({ width, height });
+    await expect(p.locator("#name")).toHaveCSS("font-size", "16px");
+    if (width < 500)
+      await expect(p.locator(".intro")).toHaveCSS("font-size", "14px");
     await snap(p, "w" + width);
     expect(await p.evaluate(() => document.documentElement.scrollWidth)).toBe(
       width,

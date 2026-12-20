@@ -21,6 +21,10 @@ Reworked the React homepage around the portrait comparison. A swipeable catalogu
 
 The public mirror groups the view controls and keeps the selection action clear of thumbnails and barber notes. The gallery checks swipe direction to avoid changing a style during vertical scrolling. Playwright covers touch input, menu keyboard dismissal, reduced motion, favourites, angle selection and control placement at eight viewport sizes from 320 × 568 through 1280 × 800, including 844 × 390 landscape. These are emulated Chrome checks. Physical devices still need verification. The API contract and data-handling boundaries are unchanged.
 
+## Typography
+
+Reduced headline, body, navigation and button sizes across the homepage, consultation, camera, gallery, staff and review screens. The shared scale uses 14px body text, 13px labels and 12px captions at default browser settings. Editable fields retain a 16px minimum. Touch targets retain their existing dimensions. Added Playwright checks for heading sizes, field text and action height. No API changes.
+
 ## Vercel
 
 Connected the public GitHub repository to the barber-mirror project with main as its production branch. The root-path demo build shares the gallery and sample catalogue with GitHub Pages. The separate public export excludes server data, staff controls, camera models and uploads.
