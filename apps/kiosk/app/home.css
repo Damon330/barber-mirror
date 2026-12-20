@@ -226,6 +226,10 @@
   overflow: hidden;
   isolation: isolate;
   user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: pan-y pinch-zoom;
+  cursor: ew-resize;
 }
 .deviceFace .wipe {
   aspect-ratio: 0.86;
@@ -248,24 +252,12 @@
   box-shadow: inset 0 0 0 1px #ffffff20;
   border-radius: inherit;
 }
+/* Keep native keyboard and assistive controls. The photo handles pointers. */
 .wipe input[type="range"] {
-  pointer-events: auto;
-  touch-action: pan-y;
-  cursor: ew-resize;
-  appearance: none;
   opacity: 0;
   margin: 0;
   padding: 0;
   border: 0;
-}
-.wipe input::-webkit-slider-thumb {
-  appearance: none;
-  width: 2px;
-  height: 50px;
-}
-.wipe input::-moz-range-thumb {
-  width: 2px;
-  height: 50px;
 }
 .wipe:has(input:focus-visible) {
   outline: 3px solid var(--amber);
@@ -289,6 +281,7 @@
   right: 14px;
 }
 .splitRule {
+  touch-action: none;
   position: absolute;
   top: 0;
   bottom: 0;
@@ -296,6 +289,12 @@
   background: #fff4e1;
   transform: translateX(-50%);
   box-shadow: 0 0 4px #17131066;
+}
+/* Give the thin line a finger-sized hit area along its full height. */
+.splitRule::before {
+  content: "";
+  position: absolute;
+  inset: 0 -21px;
 }
 .splitRule span {
   position: absolute;
@@ -311,6 +310,9 @@
   place-items: center;
   box-shadow: 0 2px 12px #0005;
   transition: scale 0.2s;
+}
+.splitRule svg {
+  pointer-events: none;
 }
 .wipe:active .splitRule span {
   background: var(--amber);

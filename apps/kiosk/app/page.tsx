@@ -1,5 +1,5 @@
 "use client";
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, type PointerEvent } from "react";
 import {
   ArrowRight,
   ArrowUp,
@@ -74,6 +74,18 @@ function Wordmark({ brand }: { brand?: string }) {
     </a>
   );
 }
+// Cancel the browser's fling on the divider only. Otherwise Chrome can
+// swallow the first tap on another control after a fast drag. React's
+// delegated touch listeners are passive, so attach directly to this node.
+function bindDivider(node: HTMLDivElement | null) {
+  if (!node) return;
+  function ownTouch(e: TouchEvent) {
+    if (e.cancelable && e.touches.length === 1) e.preventDefault();
+  }
+  node.addEventListener("touchstart", ownTouch, { passive: false });
+  return () => node.removeEventListener("touchstart", ownTouch);
+}
+
 function Compare({
   before,
   after,
@@ -86,8 +98,72 @@ function Compare({
   hero?: boolean;
 }) {
   const [split, move] = useState(50);
+  const range = useRef<HTMLInputElement>(null);
+  const drag = useRef<{
+    id: number;
+    x: number;
+    y: number;
+    active: boolean;
+  } | null>(null);
+
+  function setFromPointer(e: PointerEvent<HTMLDivElement>) {
+    const { left, width } = e.currentTarget.getBoundingClientRect();
+    if (width)
+      move(
+        Math.max(
+          0,
+          Math.min(100, Math.round(((e.clientX - left) * 100) / width)),
+        ),
+      );
+  }
+
+  function begin(e: PointerEvent<HTMLDivElement>) {
+    if (!e.isPrimary || e.button !== 0 || drag.current) return;
+    // The divider owns its gesture. Elsewhere, wait for a tap or horizontal
+    // movement so that scrolling past a portrait never changes the comparison.
+    const active =
+      e.pointerType !== "touch" ||
+      !!(e.target as Element).closest(".splitRule");
+    drag.current = { id: e.pointerId, x: e.clientX, y: e.clientY, active };
+    e.currentTarget.setPointerCapture(e.pointerId);
+    if (e.pointerType === "mouse")
+      range.current?.focus({ preventScroll: true });
+    if (active) setFromPointer(e);
+  }
+
+  function update(e: PointerEvent<HTMLDivElement>) {
+    const gesture = drag.current;
+    if (!gesture || e.pointerId !== gesture.id) return;
+    if (!gesture.active) {
+      const dx = Math.abs(e.clientX - gesture.x);
+      const dy = Math.abs(e.clientY - gesture.y);
+      if (dx < 4 || dx < dy) return;
+      gesture.active = true;
+    }
+    setFromPointer(e);
+  }
+
+  function clear(e: PointerEvent<HTMLDivElement>) {
+    if (drag.current?.id === e.pointerId) drag.current = null;
+  }
+
+  function finish(e: PointerEvent<HTMLDivElement>) {
+    const gesture = drag.current;
+    if (!gesture || gesture.id !== e.pointerId) return;
+    if (gesture.active || Math.abs(e.clientY - gesture.y) < 8)
+      setFromPointer(e);
+    clear(e);
+  }
+
   return (
-    <div className="wipe">
+    <div
+      className="wipe"
+      onPointerDown={begin}
+      onPointerMove={update}
+      onPointerUp={finish}
+      onPointerCancel={clear}
+      onLostPointerCapture={clear}
+    >
       <img
         alt={"After · " + name}
         src={after}
@@ -109,12 +185,17 @@ function Compare({
       <span className="newTag" hidden={split > 77}>
         After
       </span>
-      <div className="splitRule" style={{ left: split + "%" }}>
+      <div
+        ref={bindDivider}
+        className="splitRule"
+        style={{ left: split + "%" }}
+      >
         <span>
           <ChevronsLeftRight />
         </span>
       </div>
       <input
+        ref={range}
         aria-label={"Compare before and after for " + name}
         type="range"
         min={0}

@@ -96,6 +96,7 @@ test.describe("Responsive public mirror", () => {
       .poll(async () => Number(await range.inputValue()))
       .toBeLessThan(40);
     await page.getByLabel("Open navigation").tap();
+    await expect(page.getByLabel("Close navigation")).toBeVisible();
     await page.keyboard.press("Escape");
     await expect(page.getByLabel("Open navigation")).toBeFocused();
     await page.getByLabel("Open navigation").tap();
@@ -122,6 +123,59 @@ test.describe("Responsive public mirror", () => {
     await page.getByRole("dialog").getByText("Box Braids").tap();
     await page.getByLabel("Next style").tap();
     await expect(page.getByAltText("Two-Strand Twists front")).toBeVisible();
+  });
+  test("Drag a divider with an uneven start, then scroll beside it", async ({
+    page,
+  }) => {
+    await page.goto(process.env.PAGES_URL!);
+    await page.locator(".styleChoices button").first().waitFor();
+    await page.evaluate(() => document.fonts.ready);
+    const cdp = await page.context().newCDPSession(page);
+    const touch = (
+      type: "touchStart" | "touchMove" | "touchEnd",
+      x = 0,
+      y = 0,
+    ) =>
+      cdp.send("Input.dispatchTouchEvent", {
+        type,
+        touchPoints: type === "touchEnd" ? [] : [{ x, y }],
+      });
+    for (const selector of [".deviceFace .wipe", ".anglesGrid .wipe:visible"]) {
+      const frame = page.locator(selector);
+      await frame.scrollIntoViewIfNeeded();
+      const handle = frame.locator(".splitRule span");
+      const input = frame.locator("input");
+      const h = (await handle.boundingBox())!;
+      const x = h.x + h.width / 2,
+        y = h.y + h.height / 2;
+      const origin = await page.evaluate(() => window.scrollY);
+      await touch("touchStart", x, y);
+      await touch("touchMove", x + 2, y - 15);
+      await touch("touchMove", x + 15, y - 20);
+      await touch("touchMove", x + 90, y - 24);
+      // Check the visible handle before release, not just the final input value.
+      await expect
+        .poll(async () => (await handle.boundingBox())!.x)
+        .toBeGreaterThan(h.x + 80);
+      await touch("touchMove", x - 85, y - 15);
+      await expect
+        .poll(async () => (await handle.boundingBox())!.x)
+        .toBeLessThan(h.x - 75);
+      await touch("touchEnd");
+      expect(await page.evaluate(() => window.scrollY)).toBe(origin);
+      const value = await input.inputValue();
+      await touch("touchStart", x + 80, y);
+      for (const dy of [30, 70, 120]) await touch("touchMove", x + 80, y - dy);
+      await touch("touchEnd");
+      await expect
+        .poll(() => page.evaluate(() => window.scrollY))
+        .toBeGreaterThan(origin + 35);
+      await expect(input).toHaveValue(value);
+      await page.evaluate(() =>
+        window.scrollTo({ top: 0, behavior: "instant" }),
+      );
+    }
+    await cdp.detach();
   });
   test("Controls fit phones, landscape, tablets and desktop", async ({
     page,

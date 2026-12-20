@@ -21,6 +21,10 @@ Reworked the React homepage around the portrait comparison. A swipeable catalogu
 
 The public mirror groups the view controls and keeps the selection action clear of thumbnails and barber notes. The gallery checks swipe direction to avoid changing a style during vertical scrolling. Playwright covers touch input, menu keyboard dismissal, reduced motion, favourites, angle selection and control placement at eight viewport sizes from 320 × 568 through 1280 × 800, including 844 × 390 landscape. These are emulated Chrome checks. Physical devices still need verification. The API contract and data-handling boundaries are unchanged.
 
+## Mobile comparison slider
+
+An upward movement at the beginning of a drag could cancel the native slider gesture. The homepage and four-angle gallery now track the pointer across the photo, with a 44px hit area around the divider. The divider owns the gesture through release or cancellation. Vertical scrolling from the photo leaves the split unchanged. A single touch on the divider also suppresses the browser gesture that could consume the next tap after a fast drag. The native range remains available for keyboard and assistive controls. A Playwright regression checks visible handle movement in both directions before release, a diagonal start, and scrolling alongside the handle. No API changes.
+
 ## Typography
 
 Reduced headline, body, navigation and button sizes across the homepage, consultation, camera, gallery, staff and review screens. The shared scale uses 14px body text, 13px labels and 12px captions at default browser settings. Editable fields retain a 16px minimum. Touch targets retain their existing dimensions. Added Playwright checks for heading sizes, field text and action height. No API changes.

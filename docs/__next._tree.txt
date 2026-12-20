@@ -1,4 +1,4 @@
 :HL["/barber-mirror/_next/static/css/c356eea20430aa1c.css","style"]
-:HL["/barber-mirror/_next/static/css/4ed0a192e6d73fdb.css","style"]
+:HL["/barber-mirror/_next/static/css/0ec9fb5c2f73b9dc.css","style"]
 1:[["children",{"s":"__PAGE__","h":160}]]
-0:{"b":"WWTpzEct9f23r8LpR9ara","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"R8KQh9r4g_VBuu8rgrQe_","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

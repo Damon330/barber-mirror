@@ -10,7 +10,7 @@ To test a deployment, set PAGES_URL to its HTTPS homepage URL and run `npm test 
 
 ## Touch and keyboard controls
 
-The portrait divider accepts horizontal drags, taps and arrow keys. On phones, **Hairstyles** shows one large angle at a time. Pick Front, Left, Right or Back to switch. In the demo, swipe horizontally over a single portrait to change styles. Use **All four** to check the angles together, then tap one to enlarge it. On short screens the grid and heart buttons sit beside **Choose this cut**. The heart saves a favourite until you exit. Reduced motion disables the animated particles and sliding transitions.
+Drag the round handle or the divider line to compare the photos. You can also tap either side or use the arrow keys. To scroll the page, swipe vertically on the photo away from the divider. On phones, **Hairstyles** shows one large angle at a time. Pick Front, Left, Right or Back to switch. In the demo, swipe horizontally over a single portrait to change styles. Use **All four** to check the angles together, then tap one to enlarge it. On short screens the grid and heart buttons sit beside **Choose this cut**. The heart saves a favourite until you exit. Reduced motion disables the animated particles and sliding transitions.
 
 ## GitHub Pages demo
 
