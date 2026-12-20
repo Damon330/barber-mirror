@@ -1,28 +1,19 @@
 "use client";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import {
-  ArrowUpRight,
   ArrowRight,
   ArrowUp,
   ChevronLeft,
   ChevronRight,
   ChevronsLeftRight,
-  Sparkles,
-  Play,
-  Camera,
-  ScanFace,
-  Scissors,
   Menu,
   X,
   Plus,
   ShieldCheck,
-  Images,
-  MoveHorizontal,
-  Wifi,
-  Signal,
-  BatteryFull,
   Settings2,
+  ArrowDown,
 } from "lucide-react";
+import Particles from "../components/Particles";
 import {
   base,
   pages,
@@ -38,43 +29,27 @@ const campaign = [
   { name: "Cornrows", pic: "cornrows", id: "cornrows" },
   { name: "High Top Locs", pic: "locs", id: "high-top-locs" },
 ];
-const steps = pages
-  ? [
-      [
-        "Open the demo",
-        "Start with four sample photos of the same model. Your camera stays off.",
-      ],
-      [
-        "Choose a style",
-        "Explore cuts, braids, twists and locs. Tap the heart to compare your favourites.",
-      ],
-      [
-        "Check the details",
-        "Switch between before and after, then compare the hairline, sides and back.",
-      ],
-      [
-        "View barber notes",
-        "Choose a cut for the four-view reference and guidance on shape, length and texture.",
-      ],
-    ]
-  : [
-      [
-        "Take four photos",
-        "Face the camera, turn left, turn right, then show the back. You can also upload each view.",
-      ],
-      [
+const steps = [
+  pages
+    ? [
         "Pick a style",
-        "Browse braids, fades, locs and natural styles. Check how each one fits your length and texture.",
+        "Start with a sample cut. Tap the heart to keep your favourites together.",
+      ]
+    : [
+        "Take four photos",
+        "Use the camera or upload the front, each side and the back of your head.",
       ],
-      [
-        "Compare each angle",
-        "Request a preview and switch between your original and the new look. Check the hairline, sides and nape.",
-      ],
-      [
-        "Show your barber",
-        "Choose a favourite and open all four views with notes on length, shape and finish.",
-      ],
-    ];
+  [
+    "Check the shape",
+    pages
+      ? "Switch between before and after. Check the hairline, temples and nape."
+      : "Choose a style and preview it from each side. Check the hairline, temples and nape.",
+  ],
+  [
+    "Show your barber",
+    "Choose a cut to bring up all four views with notes on length, texture and finish.",
+  ],
+];
 const links = [
   ["How it works", "how"],
   ["Hairstyles", "styles"],
@@ -99,39 +74,6 @@ function Wordmark({ brand }: { brand?: string }) {
     </a>
   );
 }
-function Pattern() {
-  return (
-    <svg
-      aria-hidden="true"
-      className="weave"
-      viewBox="-350 -350 700 700"
-      fill="none"
-      stroke="currentColor"
-    >
-      <circle r="328" />
-      <circle r="321" />
-      <circle r="315" strokeDasharray="1 6" strokeWidth="4" />
-      <circle r="271" />
-      <circle r="265" />
-      <circle r="247" strokeDasharray="2 6" strokeWidth="18" />
-      <circle r="232" />
-      <circle r="227" />
-      {Array.from({ length: 48 }, (_, i) => (
-        <g key={i} transform={"rotate(" + i * 7.5 + ")"}>
-          <path
-            d="M-19 -290L0 -310L19 -290L0 -272Z M-12 -290L0 -302L12 -290L0 -279Z"
-            strokeWidth="1.5"
-          />
-          <path d="M-7 -290L0 -297L7 -290L0 -284Z" fill="currentColor" />
-          <path
-            d="M-14 -215L0 -195L14 -215M-14 -209L0 -189L14 -209M-14 -202L0 -182L14 -202"
-            strokeWidth="2"
-          />
-        </g>
-      ))}
-    </svg>
-  );
-}
 function Compare({
   before,
   after,
@@ -149,18 +91,24 @@ function Compare({
       <img
         alt={"After · " + name}
         src={after}
+        fetchPriority={hero ? "high" : "auto"}
         loading={hero ? "eager" : "lazy"}
         draggable={false}
       />
       <img
         alt={"Before · " + name}
         src={before}
+        fetchPriority={hero ? "high" : "auto"}
         loading={hero ? "eager" : "lazy"}
         draggable={false}
         style={{ clipPath: "inset(0 " + (100 - split) + "% 0 0)" }}
       />
-      <span className="originalTag">Before</span>
-      <span className="newTag">After</span>
+      <span className="originalTag" hidden={split < 23}>
+        Before
+      </span>
+      <span className="newTag" hidden={split > 77}>
+        After
+      </span>
       <div className="splitRule" style={{ left: split + "%" }}>
         <span>
           <ChevronsLeftRight />
@@ -178,7 +126,7 @@ function Compare({
     </div>
   );
 }
-function Phone({
+function Lookbook({
   looks,
   current,
   onPick,
@@ -190,18 +138,8 @@ function Phone({
   const look = looks[current] || looks[0];
   return (
     <div className="deviceStage">
-      <Pattern />
       <div className="deviceShell">
         <div className="deviceFace">
-          <div className="deviceTop" aria-hidden="true">
-            <b>9:41</b>
-            <i />
-            <div>
-              <Signal />
-              <Wifi />
-              <BatteryFull />
-            </div>
-          </div>
           <Compare
             key={look.id}
             hero
@@ -219,11 +157,9 @@ function Phone({
             </button>
             <div>
               <strong aria-live="polite">{look.name}</strong>
-              <div className="pager">
-                {looks.map((l, i) => (
-                  <i key={l.id} className={i === current ? "on" : ""} />
-                ))}
-              </div>
+              <span className="pager">
+                0{current + 1} / 0{looks.length}
+              </span>
             </div>
             <button
               disabled={looks.length === 1}
@@ -233,21 +169,7 @@ function Phone({
               <ChevronRight />
             </button>
           </div>
-          <div className="homeBar" />
         </div>
-      </div>
-      <div className="dragHint" aria-hidden="true">
-        <svg
-          viewBox="0 0 87 49"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.5"
-          strokeLinecap="round"
-        >
-          <path d="M81 44Q72 4 6 18m10 -12L5 18l15 5" />
-        </svg>
-        Drag to
-        <br /> compare
       </div>
     </div>
   );
@@ -255,6 +177,9 @@ function Phone({
 export default function Home() {
   const [config, configure] = useState<Catalog>();
   const [current, pick] = useState(0);
+  const [view, setView] = useState<(typeof angles)[number]>(angles[0]);
+  const nav = useRef<HTMLElement>(null);
+  const menuButton = useRef<HTMLButtonElement>(null);
   const [menu, toggle] = useState(false);
   const [selected, select] = useState("cornrows");
   const [unavailable, fail] = useState(false);
@@ -269,12 +194,27 @@ export default function Home() {
         configure(c);
       })
       .catch(() => fail(true));
+  }, []);
+  useEffect(() => {
+    if (!menu) return;
+    function outside(e: Event) {
+      if (!nav.current?.contains(e.target as Node)) toggle(false);
+    }
+    document.addEventListener("pointerdown", outside);
+    document.addEventListener("focusin", outside);
     const dismiss = (e: KeyboardEvent) => {
-      if (e.key === "Escape") toggle(false);
+      if (e.key === "Escape") {
+        toggle(false);
+        menuButton.current?.focus();
+      }
     };
     window.addEventListener("keydown", dismiss);
-    return () => window.removeEventListener("keydown", dismiss);
-  }, []);
+    return () => {
+      window.removeEventListener("keydown", dismiss);
+      document.removeEventListener("pointerdown", outside);
+      document.removeEventListener("focusin", outside);
+    };
+  }, [menu]);
   const chosen =
     config?.styles.find((s) => s.id === selected) || config?.styles[0];
   const enabled = campaign.filter((look) =>
@@ -288,7 +228,7 @@ export default function Home() {
     ? [
         [
           "Can I upload my own photos?",
-          "This demo uses a sample model. Personalised previews need a separate mirror installation with a connected image service.",
+          "The online demo uses a sample model. You can use personal photos at a shop with the mirror installed.",
         ],
         [
           "How do I compare styles?",
@@ -333,109 +273,68 @@ export default function Home() {
       ];
   return (
     <main id="top" className="homePage">
-      <header className="homeNav homeWidth">
-        <Wordmark brand={config?.brand} />
-        <nav
-          aria-label="Homepage"
-          id="mainLinks"
-          className={menu ? "showMenu" : ""}
-        >
-          {links.map(([label, id]) => (
-            <a key={id} href={"#" + id} onClick={() => toggle(false)}>
-              {label}
-            </a>
-          ))}
-        </nav>
-        <a className="homeButton topLink" href={base + "/mirror/"}>
-          Open mirror <ArrowUpRight />
-        </a>
-        <button
-          className="menuButton"
-          aria-label={menu ? "Close navigation" : "Open navigation"}
-          aria-controls="mainLinks"
-          aria-expanded={menu}
-          onClick={() => toggle(!menu)}
-        >
-          {menu ? <X /> : <Menu />}
-        </button>
-      </header>
-      <section className="homeHero homeWidth">
-        <div className="pitch">
-          <div className="overline">AI try-on for African hair</div>
-          <h1>
-            See your next
-            <br /> haircut before
-            <br /> <em>you commit.</em>
-          </h1>
-          <p>
-            {pages
-              ? "Explore fades, braids, locs and full Afros from four angles on a sample model. No camera needed."
-              : "Try a fresh fade, braids, locs or a full Afro on your own photos. See the front, both sides and the back."}
-          </p>
+      <div className="heroSurface">
+        <Particles />
+        <header ref={nav} className="homeNav homeWidth">
+          <Wordmark brand={config?.brand} />
+          <button
+            className="menuButton"
+            ref={menuButton}
+            aria-label={menu ? "Close navigation" : "Open navigation"}
+            aria-controls="mainLinks"
+            aria-expanded={menu}
+            onClick={() => toggle(!menu)}
+          >
+            {menu ? <X /> : <Menu />}
+          </button>
+          <nav
+            aria-label="Homepage"
+            id="mainLinks"
+            className={menu ? "showMenu" : ""}
+          >
+            {links.map(([label, id]) => (
+              <a key={id} href={"#" + id} onClick={() => toggle(false)}>
+                {label}
+              </a>
+            ))}
+          </nav>
+        </header>
+        <section className="homeHero homeWidth">
+          <div className="pitch">
+            <div className="heroLabel">African hairstyles</div>
+            <h1>
+              Find your <em>next cut.</em>
+            </h1>
+            <p>
+              {pages
+                ? "Compare fades, braids, locs and Afros from four angles on a sample model."
+                : "Preview fades, braids, locs and Afros from four angles on your own photos."}
+            </p>
+          </div>
+          <Lookbook looks={looks} current={current} onPick={pick} />
           <div className="heroActions">
             <a className="homeButton solid" href={link}>
-              <Sparkles /> {pages ? "Try the demo" : "Try a hairstyle"}
+              {pages ? "Open demo" : "Try a hairstyle"} <ArrowRight />
             </a>
             {!pages && config?.demo ? (
               <a
                 className="homeButton"
                 href={link + (example ? "&" : "?") + "demo=1"}
               >
-                <Play fill="currentColor" />
                 Try demo
               </a>
             ) : (
               <a className="homeButton" href="#styles">
-                Explore styles <ArrowRight />
+                View styles <ArrowDown />
               </a>
             )}
           </div>
-          <div className="benefits">
-            {(
-              [
-                [
-                  ScanFace,
-                  pages ? "Sample model" : "Your photos",
-                  pages ? "No upload" : "Camera or upload",
-                ],
-                [Images, "Four angles", "Before and after"],
-                [Scissors, "Barber notes", "Length and finish"],
-              ] as const
-            ).map(([Icon, head, sub]) => (
-              <div key={head}>
-                <Icon />
-                <span>
-                  <b>{head}</b>
-                  {sub}
-                </span>
-              </div>
-            ))}
-          </div>
-        </div>
-        <Phone looks={looks} current={current} onPick={pick} />
-      </section>
+        </section>
+      </div>
       <div className="wovenLine" aria-hidden="true" />
-      <section className="homeWidth lower" id="how">
-        <div className="overline">How it works</div>
-        <h2>
-          From first photo to <em>barber’s chair.</em>
-        </h2>
-        <ol className="steps">
-          {steps.map(([name, body], i) => (
-            <li key={name}>
-              <div>0{i + 1}</div>
-              <h3>{name}</h3>
-              <p>{body}</p>
-            </li>
-          ))}
-        </ol>
-      </section>
       <section className="homeWidth lower collection" id="styles">
-        <div className="overline">The style gallery</div>
-        <h2>
-          Every angle <em>counts.</em>
-        </h2>
-        <p>Pick a style, then drag across each photo to compare the cut.</p>
+        <h2>Hairstyles</h2>
+        <p>Pick a style. Drag the line to compare.</p>
         {unavailable && (
           <p role="alert">
             The style gallery is offline.{" "}
@@ -449,15 +348,54 @@ export default function Home() {
                 <button
                   key={st.id}
                   aria-pressed={st.id === chosen.id}
-                  onClick={() => select(st.id)}
+                  onClick={(event) => {
+                    select(st.id);
+                    const item = event.currentTarget,
+                      tray = item.parentElement!;
+                    tray.scrollTo({
+                      left:
+                        item.offsetLeft -
+                        (tray.clientWidth - item.clientWidth) / 2,
+                      behavior: window.matchMedia(
+                        "(prefers-reduced-motion: reduce)",
+                      ).matches
+                        ? "instant"
+                        : "smooth",
+                    });
+                  }}
                 >
+                  <img
+                    loading="lazy"
+                    width="64"
+                    height="64"
+                    src={base + st.thumbnail}
+                    alt=""
+                  />
                   {st.name}
+                </button>
+              ))}
+            </div>
+            <div
+              className="viewSwitch"
+              style={
+                { "--active": angles.indexOf(view) } as React.CSSProperties
+              }
+              role="group"
+              aria-label="Viewing angle"
+            >
+              {angles.map((a) => (
+                <button
+                  key={a}
+                  aria-pressed={view === a}
+                  onClick={() => setView(a)}
+                >
+                  {a}
                 </button>
               ))}
             </div>
             <div className="anglesGrid">
               {angles.map((angle) => (
-                <figure key={chosen.id + angle}>
+                <figure key={chosen.id + angle} data-active={angle === view}>
                   <Compare
                     before={base + "/styles/original-" + angle + ".webp"}
                     after={
@@ -465,10 +403,7 @@ export default function Home() {
                     }
                     name={chosen.name + " " + angle}
                   />
-                  <figcaption>
-                    {angle}
-                    <MoveHorizontal />
-                  </figcaption>
+                  <figcaption>{angle}</figcaption>
                 </figure>
               ))}
             </div>
@@ -487,16 +422,24 @@ export default function Home() {
           </>
         )}
         <small>
-          All examples on this page are AI-generated. Your results may vary.
+          AI-generated examples. Your hairline and texture will affect the
+          result.
         </small>
       </section>
+      <section className="homeWidth lower" id="how">
+        <h2>How it works</h2>
+        <ol className="steps">
+          {steps.map(([name, body], i) => (
+            <li key={name}>
+              <span>0{i + 1}</span>
+              <h3>{name}</h3>
+              <p>{body}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
       <section id="faq" className="homeWidth lower faqArea">
-        <div>
-          <div className="overline">FAQ</div>
-          <h2>
-            Before you <em>start.</em>
-          </h2>
-        </div>
+        <h2>Questions</h2>
         <div>
           {questions.map(([title, answer]) => (
             <details key={title}>
@@ -515,7 +458,7 @@ export default function Home() {
           <h3>Your photos and privacy</h3>
           <p>
             {pages ? (
-              "This public demo uses AI-generated examples. It never opens your camera or uploads photos. Style choices and favourites stay in this tab until you leave the demo."
+              "Your camera stays off. Favourites stay in this tab and clear when you exit the demo."
             ) : (
               <>
                 You can browse these examples without sharing a photo. Your
@@ -531,14 +474,6 @@ export default function Home() {
             )}
           </p>
         </div>
-      </section>
-      <section className="finish">
-        <h2>
-          Ready for <em>a new look?</em>
-        </h2>
-        <a href={base + "/mirror/"} className="homeButton solid">
-          <Camera /> Open the mirror
-        </a>
       </section>
       <footer className="homeWidth homeFooter">
         <Wordmark brand={config?.brand} />

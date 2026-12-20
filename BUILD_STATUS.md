@@ -13,7 +13,13 @@
 
 ## Public homepage
 
-Adapted the [VIZUHAIR presentation](https://vizuhair.fr/presentation-en.html) structure with original portraits, copy, woven motifs and interactive comparisons. The entry point at / features a phone demonstration, a four-step walkthrough, the catalogue with before-and-after sliders, consultation guidance, FAQ and privacy information. Browser actions replace native app links and subscription offers. No plan prices, store listings or payment integrations were added. The existing four-photo consultation lives at /mirror/. Direct kiosk entry is retained. Added an explicit WebP media type for Windows after the package check caught a missing system mapping. Three additional Playwright scenarios exercise responsive homepage layouts, comparison controls, menu navigation, device catalogue settings and style selection carried into the consultation and demo.
+Adapted the [VIZUHAIR presentation](https://vizuhair.fr/presentation-en.html) structure with original portraits, copy, woven motifs and interactive comparisons. The entry point at / features an interactive portrait, the catalogue with before-and-after sliders, a three-step walkthrough, consultation guidance, FAQ and privacy information. Browser actions replace native app links and subscription offers. No plan prices, store listings or payment integrations were added. The existing four-photo consultation lives at /mirror/. Direct kiosk entry is retained. Added an explicit WebP media type for Windows after the package check caught a missing system mapping. Three additional Playwright scenarios exercise responsive homepage layouts, comparison controls, menu navigation, device catalogue settings and style selection carried into the consultation and demo.
+
+## Mobile layout and touch controls
+
+Reworked the React homepage around the portrait comparison. A swipeable catalogue and a four-button angle selector replace the small phone grids. Shorter copy and fewer repeated actions put the portrait and main controls in the first viewport. A tiled grain texture and woven trim frame the photos. Motion's viewport observer pauses the particle field offscreen. Reduced motion keeps it still.
+
+The public mirror groups the view controls and keeps the selection action clear of thumbnails and barber notes. The gallery checks swipe direction to avoid changing a style during vertical scrolling. Playwright covers touch input, menu keyboard dismissal, reduced motion, favourites, angle selection and control placement at eight viewport sizes from 320 × 568 through 1280 × 800, including 844 × 390 landscape. These are emulated Chrome checks. Physical devices still need verification. The API contract and data-handling boundaries are unchanged.
 
 ## Vercel
 

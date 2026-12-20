@@ -66,7 +66,7 @@ function PublicDemo() {
     url: "/styles/original-" + angle + ".webp",
   }));
   return (
-    <main className="studio">
+    <main className="studio publicMirror">
       <header>
         <a className="brand" href={home}>
           The Barber Mirror
@@ -75,7 +75,7 @@ function PublicDemo() {
           Exit demo <X />
         </button>
       </header>
-      <p className="demo">Demo · Synthetic model</p>
+      <p className="demo">AI-generated sample photos</p>
       {config ? (
         <Gallery
           session={demo}

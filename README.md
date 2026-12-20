@@ -6,7 +6,11 @@ This photo-only edition uses four still photographs for a haircut consultation. 
 
 The Vercel project tracks the main branch of Damon330/barber-mirror. The repository-level vercel.json installs the locked client dependencies, runs the build with NEXT_PUBLIC_PAGES=vercel and publishes apps/kiosk/vercel-site at the domain root. Only the static demonstration is served. The four sample views, style browser and barber reference work without a server. Camera capture and personalised editing are available in the separate FastAPI installation below. Keep the OpenAI key on that server.
 
-To test a deployment, set PAGES_URL to its HTTPS homepage URL and run `npm test -- pages.spec.ts` from apps/kiosk. This checks style selection, four angles, before/after, the barber reference and exit, and detects unexpected API traffic.
+To test a deployment, set PAGES_URL to its HTTPS homepage URL and run `npm test -- pages.spec.ts` from apps/kiosk. This checks mobile controls, motion preferences, favourites, style selection, four angles, before/after, the barber reference and exit. It also detects unexpected API traffic.
+
+## Touch and keyboard controls
+
+The portrait divider accepts horizontal drags, taps and arrow keys. On phones, **Hairstyles** shows one large angle at a time. Pick Front, Left, Right or Back to switch. In the demo, swipe horizontally over a single portrait to change styles. Use **All four** to check the angles together, then tap one to enlarge it. On short screens the grid and heart buttons sit beside **Choose this cut**. The heart saves a favourite until you exit. Reduced motion disables the animated particles and sliding transitions.
 
 ## GitHub Pages demo
 
@@ -22,9 +26,9 @@ Open PowerShell in the repository and run the following if the server is stopped
 .\start.ps1
 ```
 
-Visit [the homepage](http://127.0.0.1:8000/). Drag the phone slider to compare examples, use the arrows to change styles or pick a cut in **Hairstyles** to compare all four angles. Choose **Try this style** to carry the selection into a consultation. **Try demo** opens a camera-free sample session after confirmation. The homepage and demo use pre-generated examples. Browsing sends no personal images and starts no generation.
+Visit [the homepage](http://127.0.0.1:8000/). Drag the divider across a portrait to compare examples, use the arrows to change styles or pick a cut in **Hairstyles** to compare all four angles. Choose **Try this style** to carry the selection into a consultation. **Try demo** opens a camera-free sample session after confirmation. The homepage and demo use pre-generated examples. Browsing sends no personal images and starts no generation.
 
-**Open mirror** goes directly to [the consultation screen](http://127.0.0.1:8000/mirror/). Staff can bookmark this address. Kiosk mode skips the public homepage. On non-kiosk devices, tap the brand on the welcome screen to return home. The homepage uses the active shop catalogue, so an enabled style can be preselected through a link such as `/mirror/?style=full-afro`. A link can open the demo confirmation or staff login. Camera and paid actions always require further interaction.
+**Try a hairstyle** takes the selected example to [the consultation screen](http://127.0.0.1:8000/mirror/). Staff can bookmark this address. Kiosk mode skips the public homepage. On non-kiosk devices, tap the brand on the welcome screen to return home. The homepage uses the active shop catalogue, so an enabled style can be preselected through a link such as `/mirror/?style=full-afro`. A link can open the demo confirmation or staff login. Camera and paid actions always require further interaction.
 
 ## Enable personalised photo editing
 

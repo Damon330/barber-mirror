@@ -196,7 +196,7 @@ export default function Gallery({
     [texture, kind] = useState(""),
     [override, allow] = useState(false);
   const [sending, wait] = useState(false);
-  const start = useRef(0);
+  const start = useRef<{ x: number; y: number } | null>(null);
   const touchToggle = useRef(-Infinity);
   function photoToggle(action: () => void) {
     return {
@@ -216,12 +216,15 @@ export default function Gallery({
   const strip = useRef<HTMLDivElement>(null);
   const [family, filter] = useState("All");
   useEffect(() => {
+    if (pages && review) window.scrollTo({ top: 0, behavior: "instant" });
     const tray = strip.current;
     const item = tray?.children[index] as HTMLElement | undefined;
     if (tray && item)
       tray.scrollTo({
         left: item.offsetLeft - (tray.clientWidth - item.clientWidth) / 2,
-        behavior: "smooth",
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+          ? "instant"
+          : "smooth",
       });
   }, [index, review]);
   const style = styles[index],
@@ -300,7 +303,7 @@ export default function Gallery({
           <div className="eyebrow">
             {confirmed ? "Cut confirmed" : "Barber reference"} · {session.name}
           </div>
-          <h2>{style.name}</h2>
+          <h2 aria-live="polite">{style.name}</h2>
           {instructions}
           <p>Preview only. Confirm the finish and length with your barber.</p>
           {notice && <p role="alert">{notice}</p>}
@@ -353,11 +356,24 @@ export default function Gallery({
         </div>
         <div
           className="stage"
-          onTouchStart={(e) => (start.current = e.touches[0].clientX)}
+          onTouchStart={(e) => {
+            const touch = e.touches[0];
+            start.current =
+              e.touches.length === 1
+                ? { x: touch.clientX, y: touch.clientY }
+                : null;
+          }}
+          onTouchCancel={() => {
+            start.current = null;
+          }}
           onTouchEnd={(e) => {
-            if (allViews) return;
-            const dx = e.changedTouches[0].clientX - start.current;
-            if (Math.abs(dx) > 64) pick(index - Math.sign(dx));
+            const origin = start.current;
+            start.current = null;
+            if (!origin || allViews) return;
+            const dx = e.changedTouches[0].clientX - origin.x;
+            const dy = e.changedTouches[0].clientY - origin.y;
+            if (Math.abs(dx) > 64 && Math.abs(dx) > Math.abs(dy) * 1.25)
+              pick(index - Math.sign(dx));
           }}
         >
           {allViews ? (
@@ -452,12 +468,13 @@ export default function Gallery({
         <div className="row justify-between">
           <button
             className="outlined browse"
+            aria-label={"Browse all (" + styles.length + ")"}
             onClick={() => {
               filter("All");
               browser.current?.showModal();
             }}
           >
-            <LayoutGrid /> Browse all ({styles.length})
+            <LayoutGrid /> <span>Browse all ({styles.length})</span>
           </button>
           <small>
             {index + 1} / {styles.length}
@@ -537,7 +554,7 @@ export default function Gallery({
           >
             <ChevronLeft />
           </button>
-          <h2>{style.name}</h2>
+          <h2 aria-live="polite">{style.name}</h2>
           <button
             className="round"
             aria-label="Next style"
