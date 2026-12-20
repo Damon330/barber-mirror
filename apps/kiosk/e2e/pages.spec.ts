@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-test("GitHub Pages demo compares four views without camera or API", async ({
+test("Public demo compares four views without camera or API", async ({
   page: p,
 }) => {
   test.skip(!process.env.PAGES_URL, "Requires the Pages build");

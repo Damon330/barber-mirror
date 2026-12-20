@@ -1,0 +1,16 @@
+**/.env*
+**/.private/**
+**/.venv/**
+**/.checks/**
+**/.git/**
+**/.vercel/**
+**/node_modules/**
+**/.next/**
+**/out/**
+**/test-results/**
+**/playwright-report/**
+**/pages-export/**
+**/pages-site/**
+**/vercel-site/**
+release/
+docs/

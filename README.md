@@ -2,6 +2,12 @@
 
 This photo-only edition uses four still photographs for a haircut consultation. The default editor is OpenAI. Camera capture, style browsing and the synthetic demo work without an API key. Personalised AI edits require a funded API project with image model access. See [progress and validation](BUILD_STATUS.md).
 
+## Vercel deployment
+
+The Vercel project tracks the main branch of Damon330/barber-mirror. The repository-level vercel.json installs the locked client dependencies, runs the build with NEXT_PUBLIC_PAGES=vercel and publishes apps/kiosk/vercel-site at the domain root. Only the static demonstration is served. The four sample views, style browser and barber reference work without a server. Camera capture and personalised editing are available in the separate FastAPI installation below. Keep the OpenAI key on that server.
+
+To test a deployment, set PAGES_URL to its HTTPS homepage URL and run `npm test -- pages.spec.ts` from apps/kiosk. This checks style selection, four angles, before/after, the barber reference and exit, and detects unexpected API traffic.
+
 ## GitHub Pages demo
 
 The public site under `/barber-mirror/` uses pre-generated samples. Visitors can compare eleven styles from four angles, save favourites in memory and open a barber reference. This build omits uploads, staff access, the customer camera and paid generation. The full application runs separately with FastAPI.

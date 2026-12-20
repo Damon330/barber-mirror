@@ -1,0 +1,8 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "npm ci --prefix apps/kiosk --no-audit --no-fund",
+  "buildCommand": "NEXT_PUBLIC_PAGES=vercel npm run build --prefix apps/kiosk",
+  "outputDirectory": "apps/kiosk/vercel-site",
+  "trailingSlash": true
+}

@@ -1,6 +1,12 @@
-const pages = process.env.NEXT_PUBLIC_PAGES === "1";
+const target = process.env.NEXT_PUBLIC_PAGES;
+const pages = target === "1" || target === "vercel";
 export default {
-  ...(pages ? { basePath: "/barber-mirror", distDir: "pages-export" } : {}),
+  ...(pages
+    ? {
+        basePath: target === "1" ? "/barber-mirror" : "",
+        distDir: "pages-export",
+      }
+    : {}),
   trailingSlash: true,
   skipTrailingSlashRedirect: true,
   devIndicators: false,

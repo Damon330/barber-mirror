@@ -27,8 +27,9 @@ export type Session = {
   name: string;
 };
 export type Shot = { angle: Angle; url: string; quality: number };
-export const pages = process.env.NEXT_PUBLIC_PAGES === "1";
-export const base = pages ? "/barber-mirror" : "";
+const target = process.env.NEXT_PUBLIC_PAGES;
+export const pages = target === "1" || target === "vercel";
+export const base = target === "1" ? "/barber-mirror" : "";
 export const root = pages ? base : process.env.NEXT_PUBLIC_API_URL || "";
 export async function catalogue(): Promise<Catalog> {
   if (!pages) return api<Catalog>("styles");

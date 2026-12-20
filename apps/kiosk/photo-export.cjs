@@ -1,7 +1,8 @@
 // Keep archived meshes in source, outside the photo-only deployment.
 const fs = require("node:fs");
 const path = require("node:path");
-const pages = process.env.NEXT_PUBLIC_PAGES === "1";
+const target = process.env.NEXT_PUBLIC_PAGES;
+const pages = target === "1" || target === "vercel";
 const output = path.join(__dirname, pages ? "pages-export" : "out");
 const directory = path.join(output, "styles");
 for (const file of fs.readdirSync(directory)) {
@@ -9,7 +10,10 @@ for (const file of fs.readdirSync(directory)) {
 }
 
 if (pages) {
-  const dest = path.join(__dirname, "pages-site", "barber-mirror");
+  const dest =
+    target === "vercel"
+      ? path.join(__dirname, "vercel-site")
+      : path.join(__dirname, "pages-site", "barber-mirror");
   fs.mkdirSync(dest, { recursive: true });
   for (const name of fs.readdirSync(output)) {
     if (["models", "wasm", "sw.js", "manifest.webmanifest"].includes(name))

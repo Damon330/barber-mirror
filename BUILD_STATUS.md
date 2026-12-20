@@ -15,6 +15,10 @@
 
 Adapted the [VIZUHAIR presentation](https://vizuhair.fr/presentation-en.html) structure with original portraits, copy, woven motifs and interactive comparisons. The entry point at / features a phone demonstration, a four-step walkthrough, the catalogue with before-and-after sliders, consultation guidance, FAQ and privacy information. Browser actions replace native app links and subscription offers. No plan prices, store listings or payment integrations were added. The existing four-photo consultation lives at /mirror/. Direct kiosk entry is retained. Added an explicit WebP media type for Windows after the package check caught a missing system mapping. Three additional Playwright scenarios exercise responsive homepage layouts, comparison controls, menu navigation, device catalogue settings and style selection carried into the consultation and demo.
 
+## Vercel
+
+Connected the public GitHub repository to the barber-mirror project with main as its production branch. The root-path demo build shares the gallery and sample catalogue with GitHub Pages. The separate public export excludes server data, staff controls, camera models and uploads.
+
 ## GitHub Pages
 
 A separate static build supports the project path /barber-mirror/. The local Chrome test ran through Full Afro selection, four-angle comparison and the barber reference. It checked that the flow made no API calls, uploaded nothing and loaded the comparison images. The demo is labelled and requires no API key. A live customer installation still requires a separately deployed backend and the review steps below.

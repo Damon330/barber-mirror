@@ -21,3 +21,5 @@ release/
 apps/kiosk/pages-export/
 apps/kiosk/pages-site/
 .ruff_cache/
+apps/kiosk/vercel-site/
+.vercel
