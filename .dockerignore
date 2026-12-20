@@ -1,0 +1,13 @@
+**
+!requirements.txt
+!services/**
+!assets/**
+!apps/kiosk/**
+apps/kiosk/node_modules
+apps/kiosk/out
+apps/kiosk/.next
+apps/kiosk/test-results
+apps/kiosk/.env*
+**/__pycache__
+**/*.log
+**/*.tsbuildinfo

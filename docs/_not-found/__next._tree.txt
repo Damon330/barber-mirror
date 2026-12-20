@@ -1,0 +1,4 @@
+:HL["/barber-mirror/_next/static/css/cb50bf233a228f99.css","style"]
+2:[["children",{"s":"__PAGE__","h":160}]]
+1:[["children",{"s":"_not-found","h":96,"c":"$Q2"}]]
+0:{"b":"NA_B8-R_OEB8wYVS9xX_P","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

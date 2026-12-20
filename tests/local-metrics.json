@@ -1,0 +1,17 @@
+{
+  "unit": "seconds",
+  "sample": "12 local jobs, one synthetic subject, 305px, CPU, in-process API",
+  "failures": 0,
+  "first": {
+    "p50": 0.442,
+    "p95": 1.366
+  },
+  "four": {
+    "p50": 1.442,
+    "p95": 3.232
+  },
+  "cache": {
+    "p50": 0.017,
+    "p95": 0.022
+  }
+}

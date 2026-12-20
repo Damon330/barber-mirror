@@ -1,0 +1,53 @@
+name: barber-mirror
+x-server: &server
+  image: barber-mirror:local
+  build:
+    context: .
+    dockerfile: infra/Dockerfile
+  env_file:
+    - path: .env
+      required: false
+  environment:
+    DATABASE_URL: postgresql+psycopg://mirror:local-db@postgres/mirror
+    REDIS_URL: redis://redis:6379/0
+    PRIVATE_DIR: /data
+  volumes:
+    - private:/data
+  restart: unless-stopped
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: mirror
+      POSTGRES_DB: mirror
+      POSTGRES_PASSWORD: local-db
+    volumes:
+      - pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mirror"]
+      interval: 4s
+      retries: 20
+  redis:
+    image: redis:7-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 4s
+      retries: 20
+  api:
+    <<: *server
+    ports: ["127.0.0.1:8000:8000"]
+    depends_on:
+      postgres: {condition: service_healthy}
+      redis: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as r;r.urlopen('http://localhost:8000/v1/ready')"]
+      interval: 10s
+      retries: 10
+  worker:
+    <<: *server
+    command: ["python","-m","services.worker.worker"]
+    depends_on:
+      api: {condition: service_healthy}
+volumes:
+  private:
+  pg:
